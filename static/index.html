@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f8">
+    <title>DealPilot — Co-Sell Readiness</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="DealPilot home">
+          <span class="brand-mark">D</span>
+          <span>dealpilot<span class="brand-dot">.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <button class="nav-item active" type="button"><span class="nav-icon">▦</span> Pipeline health</button>
+        <div class="sidebar-bottom">
+          <div class="connector-card">
+            <div class="connector-heading"><span class="status-dot"></span> AWS Partner Central</div>
+            <p id="connectionCopy">Demo data is ready. Connect AWS credentials to use the Agent.</p>
+            <button id="connectionButton" class="text-button" type="button">Check live connection <span>→</span></button>
+          </div>
+          <div class="profile">
+            <div class="avatar">DP</div>
+            <div><strong>Partner Sales</strong><small>DealPilot workspace</small></div>
+            <span class="profile-menu">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="breadcrumb">Partner Sales <span>/</span> <strong>Pipeline health</strong></div>
+          <div class="topbar-right"><span class="demo-pill"><span></span> SYNTHETIC DATA</span><span class="user-avatar">PS</span></div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">CO-SELL ACCELERATION <span class="track-tag">TRACK 2</span></div>
+            <h1>Opportunity readiness</h1>
+            <p>Find deal gaps early. Give every co-sell opportunity a clearer next step.</p>
+          </div>
+          <button id="reviewAllButton" class="button button-dark" type="button"><span>✦</span> Review pipeline</button>
+        </section>
+
+        <section class="metrics" aria-label="Pipeline overview">
+          <article class="metric-card"><div class="metric-label">OPEN OPPORTUNITIES <span>↗</span></div><div class="metric-value" id="metricTotal">—</div><div class="metric-foot">Across the current view</div></article>
+          <article class="metric-card"><div class="metric-label">AVERAGE READINESS <span>◉</span></div><div class="metric-value"><span id="metricAverage">—</span><small>/ 100</small></div><div class="metric-foot"><span class="metric-neutral">Explainable score</span></div></article>
+          <article class="metric-card"><div class="metric-label">NEEDS ATTENTION <span>!</span></div><div class="metric-value" id="metricAttention">—</div><div class="metric-foot">Deals with readiness gaps</div></article>
+          <article class="metric-card"><div class="metric-label">POTENTIAL MONTHLY VALUE <span>⌁</span></div><div class="metric-value" id="metricValue">—</div><div class="metric-foot">Synthetic demo estimate</div></article>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel pipeline-panel">
+            <div class="panel-heading">
+              <div><h2>Co-sell pipeline</h2><p>Prioritize opportunities that need attention</p></div>
+              <span class="record-count" id="recordCount">0 deals</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>OPPORTUNITY</th><th>STAGE</th><th>EST. MONTHLY</th><th>READINESS</th><th></th></tr></thead>
+                <tbody id="opportunityRows"></tbody>
+              </table>
+            </div>
+            <div class="table-note"><span class="note-dot"></span> Demo values are synthetic and not AWS Partner Central records.</div>
+          </div>
+
+          <aside class="panel guide-panel">
+            <div class="guide-icon">✳</div>
+            <div class="guide-kicker">YOUR DEAL CO-PILOT</div>
+            <h2>Make the next move count.</h2>
+            <p>DealPilot checks deal hygiene and helps you prepare a better co-sell conversation with AWS.</p>
+            <div class="guide-rule"></div>
+            <div class="guide-step"><span>01</span><p><strong>Spot gaps</strong><small>See what's missing from a deal.</small></p></div>
+            <div class="guide-step"><span>02</span><p><strong>Get a next step</strong><small>Make the recommendation actionable.</small></p></div>
+            <div class="guide-step"><span>03</span><p><strong>Keep humans in control</strong><small>You review before asking the Agent to act.</small></p></div>
+            <button class="guide-link" id="howScoreWorks" type="button">How readiness is scored <span>↗</span></button>
+          </aside>
+        </section>
+
+        <footer>DealPilot <span>•</span> A hackathon prototype for AWS Partner Central <span>•</span> Readiness scores are decision support, not AWS ratings.</footer>
+      </main>
+    </div>
+
+    <dialog id="dealDialog" class="dialog deal-dialog">
+      <div class="dialog-head"><div><span class="dialog-eyebrow">OPPORTUNITY READINESS</span><h2 id="dialogTitle">Deal review</h2></div><button class="icon-button" data-close aria-label="Close dialog">×</button></div>
+      <div class="deal-summary" id="dealSummary"></div>
+      <div class="score-card" id="scoreCard"></div>
+      <div class="checks-heading"><h3>Readiness checklist</h3><span>Weighted, transparent checks</span></div>
+      <div id="checksList" class="checks-list"></div>
+      <section class="agent-box">
+        <div class="agent-box-heading"><div class="agent-icon">✦</div><div><strong>Ask the Partner Central Agent</strong><small>Optional live MCP connection • You control any follow-up action</small></div></div>
+        <label for="catalogSelect">Environment</label>
+        <select id="catalogSelect"><option value="Sandbox" selected>Sandbox (recommended for testing)</option><option value="AWS">AWS</option></select>
+        <label for="agentPrompt">Prompt</label>
+        <textarea id="agentPrompt" rows="3"></textarea>
+        <div class="agent-actions"><button id="askAgentButton" class="button button-purple" type="button">Send review request <span>↗</span></button><span id="agentStatus" role="status"></span></div>
+        <div id="agentResponse" class="agent-response" hidden></div>
+        <p class="safety-note">DealPilot does not write records itself. Live prompts are sent to AWS. Review the Agent's response and any approval request before proceeding.</p>
+      </section>
+    </dialog>
+
+    <dialog id="infoDialog" class="dialog info-dialog">
+      <div class="dialog-head"><div><span class="dialog-eyebrow">SCORING METHOD</span><h2>Clear checks, no black box.</h2></div><button class="icon-button" data-close aria-label="Close dialog">×</button></div>
+      <p>Each opportunity is checked against eight observable fields. Passing checks add their displayed weight to a 100-point score.</p>
+      <p>The score is meant to help sales teams prioritize record hygiene. It is not an AWS assessment, a deal forecast, or a guarantee of co-sell success.</p>
+      <button class="button button-dark" data-close type="button">Got it</button>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
